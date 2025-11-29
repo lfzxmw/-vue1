@@ -8,10 +8,15 @@ import * as ElementPlusIconsVue from '@element-plus/icons-vue'
 import ElementPlus from 'element-plus'
 import 'element-plus/dist/index.css'
 
+import { createPinia } from 'pinia' //pinia
+const pinia = createPinia() // pinia
+
+
 // createApp(App).mount('#app')
 const app = createApp(App)
 app.use(router)
 app.use(ElementPlus)
+app.use(pinia) // pinia
 app.mount('#app')
 
 // 引入element-plus图标

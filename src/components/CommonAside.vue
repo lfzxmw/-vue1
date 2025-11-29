@@ -1,7 +1,9 @@
 <template>
   <el-aside width="180px">
      <el-menu active-text-color="#ffd04b"
-        background-color="#545c64">
+        background-color="#545c64"
+        :collapse="isCollapse"
+        >
       <h3>通用后台管理系统</h3>
         <el-menu-item 
         v-for="item in noChildren" 
@@ -35,6 +37,10 @@
 
 <script setup>
 import{ref,computed} from 'vue'
+const isCollapse = ref(false)
+const handleClose = () => {
+  isCollapse.value = !isCollapse.value
+}
 const list =ref([
       	{
           path: '/home',

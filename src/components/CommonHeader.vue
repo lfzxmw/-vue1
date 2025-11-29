@@ -1,7 +1,8 @@
 <template>
   <div class="header">
     <div class="l-content">
-      <el-button size="small">
+      <el-button size="small" 
+        @open="handleClose">
         <component class="icons" is="menu"></component>
       </el-button>
         <el-breadcrumb separator="/" class="bread">
