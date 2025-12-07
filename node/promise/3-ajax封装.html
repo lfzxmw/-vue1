@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <div id="app">
+    <button style="padding:15px 30px;font-size:20px;z-index:9" id="btn">ajax封装</button>
+  </div>
+  <script>
+    // document.getElementById("btn").onclick = function(){
+    //   fetch("http://localhost:3000/api/user")
+    //   .then(r=>r)
+    //   .then(j=>{
+    //     console.log(j)
+    //   })
+    // }
+
+    const p = new Promise((resolve,reject)=>{
+      fetch("http://localhost:3000/api/user")
+      .then(r=>r.json())
+      .then(j=>{
+        resolve(j)
+      })
+    })
+    p.then(res=>{
+      console.log(res)
+    }).catch(err=>{
+      console.log(err)
+    })
+  </script>
+</body>
+</html>

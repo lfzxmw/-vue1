@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <img id="i" style="max-width:100%;cursor:pointer" onclick="next()">
+  <div id="demo"></div>
+<button onclick="next()" style="position:fixed;bottom:20px;left:50%;transform:translateX(-50%);padding:15px 30px;font-size:20px;z-index:9">
+  下一张（R18开）
+</button>
+
+<script>
+function next(){
+  fetch("https://api.kekc.cn/api/yien")
+  .then(r=>r.json())
+  .then(j=>{
+    // const url = j.data[0].urls.original;
+    const demo = j.cn
+    // document.getElementById("i").src = url;
+    document.getElementById("demo").innerText = demo;
+  })
+}
+next(); // 打开页面立刻加载第一张
+</script>
+</body>
+</html>

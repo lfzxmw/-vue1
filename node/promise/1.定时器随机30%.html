@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <button>按钮</button>
+  <script>
+    function rand(min,max){
+      return Math.floor(Math.random()*(max-min+1)+min)
+    }
+      document.querySelector("button").addEventListener("click",()=>{
+        // setTimeout(() => {
+        //   let num = rand(1,100)
+        //   console.log("点击了按钮")
+        //   if(num <= 30){
+        //     console.log(num)
+        //     console.log("点击成功")
+        //   }else{
+        //     console.log(num)
+        //     console.log("点击失败")
+        //   }
+        // },1000)
+
+        const p = new Promise((resolve,reject)=>{
+          let num = rand(1,100)
+          if(num <= 30){
+            resolve("点击成功,num为"+num)
+          }else{
+            reject("点击失败,num为"+num)
+          }
+          })
+          p.then(res=>{
+            console.log(res)
+          })
+          p.catch(err=>{
+            console.log(err)
+          })
+    })
+  </script>
+</body>
+</html>

@@ -1,40 +1,56 @@
 <template>
   <div class="header">
     <div class="l-content">
-      <el-button size="small" 
-        @open="handleClose">
+      <el-button size="small" @click="handleCollapse">
         <component class="icons" is="menu"></component>
       </el-button>
-        <el-breadcrumb separator="/" class="bread">
-          <el-breadcrumb-item :to="{ path: '/' }">首页</el-breadcrumb-item>
-        </el-breadcrumb>
+      <el-breadcrumb separator="/" class="bread">
+        <el-breadcrumb-item :to="{ path: '/' }">首页</el-breadcrumb-item>
+        <el-breadcrumb-item v-if="currentMenu" :to="currentMenu.path">{{
+          currentMenu.label
+        }}</el-breadcrumb-item>
+      </el-breadcrumb>
     </div>
     <div class="r-content">
       <el-dropdown>
-    <span class="el-dropdown-link">
-      <img :src="getImageUrl('user')" class="user" />
-    </span>
-    <template #dropdown>
-      <el-dropdown-menu>
-        <el-dropdown-item>个人中心</el-dropdown-item>
-        <el-dropdown-item>退出</el-dropdown-item>
-      </el-dropdown-menu>
-    </template>
-  </el-dropdown>
+        <span class="el-dropdown-link">
+          <img :src="getImageUrl('user')" class="user" />
+        </span>
+        <template #dropdown>
+          <el-dropdown-menu>
+            <el-dropdown-item>个人中心</el-dropdown-item>
+            <el-dropdown-item @click="handleLogout">退出</el-dropdown-item>
+          </el-dropdown-menu>
+        </template>
+      </el-dropdown>
     </div>
   </div>
 </template>
 
 <script setup>
-import{ref,computed} from 'vue'
-const getImageUrl = (user)=>{
+import { ref, computed } from 'vue'
+import { useAllDataStore } from '@/stores'
+import { useRouter } from 'vue-router'
+const router = useRouter()
+const getImageUrl = (user) => {
   // 在CommonHeader绝对路径上上级找到这个图片
-  return new URL(`../assets/images/${user}.png`,import.meta.url).href
+  return new URL(`../assets/images/${user}.png`, import.meta.url).href
 }
+const store = useAllDataStore()
+const handleCollapse = () => {
+  console.log(store.state.isCollapse)
+  store.state.isCollapse = !store.state.isCollapse
+}
+// 退出登录
+const handleLogout = () => {
+  store.clean()
+  router.push('/login')
+}
+const currentMenu = computed(() => store.state.currentMenu)
 </script>
 
 <style scoped>
-.header{
+.header {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -42,26 +58,26 @@ const getImageUrl = (user)=>{
   height: 100%;
   background-color: #333;
 }
-.icons{
+.icons {
   width: 20px;
   height: 20px;
 }
-.l-content{
+.l-content {
   display: flex;
   align-items: center;
-  .el-button{
+  .el-button {
     margin-right: 20px;
   }
 }
-.r-content{
-  .user{
+.r-content {
+  .user {
     width: 40px;
     height: 40px;
     border-radius: 50%;
   }
 }
-:deep(.bread span){
+:deep(.bread span) {
   color: #fff !important;
-  cursor:pointer !important
+  cursor: pointer !important;
 }
 </style>
